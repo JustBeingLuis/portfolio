@@ -1,87 +1,118 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
 import {
-  Home, User, Wrench, FolderGit2, Mail,
-  Sun, Moon, Globe, Terminal as TerminalIcon,
-  Search, ArrowRight, HelpCircle, Info,
+  Home,
+  User,
+  BookOpen,
+  Wrench,
+  FolderGit2,
+  Mail,
+  Sun,
+  Moon,
+  Globe,
+  Terminal as TerminalIcon,
+  Search,
+  ArrowRight,
+  HelpCircle,
+  FileDown,
   X,
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { GoogleScholarIcon } from "@/components/icons/GoogleScholarIcon";
+import { PROFILE_INFO, getCvAsset } from "@/config/profileData";
 import { cn } from "@/lib/utils";
 
-/**
- * Terminal — A VS Code-style Command Palette for navigating the portfolio.
- *
- * Opened with Ctrl+K (or Cmd+K on Mac), or by clicking the TerminalButton.
- * Shows a list of actions with icons and descriptions — easy to browse.
- * User can type to filter, or use arrow keys + Enter to select.
- * NOT a raw CLI: it's a visual, approachable, beautiful search palette.
- *
- * Props:
- * @param {boolean} isOpen   — Whether the palette is visible
- * @param {function} onClose — Callback to close the palette
- */
-export const Terminal = ({ isOpen, onClose }) => {
+export const Terminal = ({
+  isOpen,
+  onClose,
+  onNavigate,
+  isDarkMode,
+  onToggleTheme,
+}) => {
   const { t, i18n } = useTranslation();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
   const listRef = useRef(null);
 
-  // Define all available commands with icon, label, description, and action
+  const shortcutLabel = useMemo(() => {
+    if (typeof navigator === "undefined") return "Ctrl+K";
+    return /Mac|iPhone|iPad|iPod/i.test(
+      navigator.platform || navigator.userAgent
+    )
+      ? "⌘K"
+      : "Ctrl+K";
+  }, []);
+
+  const cvAsset = getCvAsset(i18n.resolvedLanguage || i18n.language);
+
   const commands = [
     {
       id: "home",
       icon: Home,
       label: t("navbar.home"),
       description: t("terminal.homeDesc"),
-      action: () => scrollToSection("hero"),
+      action: () => onNavigate?.("hero"),
     },
     {
       id: "about",
       icon: User,
       label: t("navbar.about"),
       description: t("terminal.aboutDesc"),
-      action: () => scrollToSection("about"),
+      action: () => onNavigate?.("about"),
+    },
+    {
+      id: "publications",
+      icon: BookOpen,
+      label: t("navbar.publications"),
+      description: t("terminal.publicationsDesc"),
+      action: () => onNavigate?.("publications"),
     },
     {
       id: "skills",
       icon: Wrench,
       label: t("navbar.skills"),
       description: t("terminal.skillsDesc"),
-      action: () => scrollToSection("skills"),
+      action: () => onNavigate?.("skills"),
     },
     {
       id: "projects",
       icon: FolderGit2,
       label: t("navbar.projects"),
       description: t("terminal.projectsDesc"),
-      action: () => scrollToSection("projects"),
+      action: () => onNavigate?.("projects"),
     },
     {
       id: "contact",
       icon: Mail,
       label: t("navbar.contact"),
       description: t("terminal.contactDesc"),
-      action: () => scrollToSection("contact"),
+      action: () => onNavigate?.("contact"),
     },
     { id: "divider-1", divider: true },
     {
+      id: "download-cv",
+      icon: FileDown,
+      label: t("about.downloadBtn"),
+      description: t("terminal.downloadCvDesc"),
+      action: () => {
+        const link = document.createElement("a");
+        link.href = cvAsset.url;
+        link.download = cvAsset.fileName;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      },
+    },
+    {
       id: "theme",
-      icon: document.documentElement.classList.contains("dark") ? Sun : Moon,
+      icon: isDarkMode ? Sun : Moon,
       label: t("terminal.toggleTheme"),
       description: t("terminal.toggleThemeDesc"),
-      action: () => {
-        const isDark = document.documentElement.classList.contains("dark");
-        if (isDark) {
-          document.documentElement.classList.remove("dark");
-          localStorage.setItem("theme", "light");
-        } else {
-          document.documentElement.classList.add("dark");
-          localStorage.setItem("theme", "dark");
-        }
-      },
+      action: () => onToggleTheme?.(),
     },
     {
       id: "lang-en",
@@ -110,18 +141,27 @@ export const Terminal = ({ isOpen, onClose }) => {
       icon: FaGithub,
       label: "GitHub",
       description: t("terminal.openGithub"),
-      action: () => window.open("https://github.com/JustBeingLuis", "_blank"),
+      action: () =>
+        window.open(PROFILE_INFO.socials.github.url, "_blank", "noopener,noreferrer"),
     },
     {
       id: "linkedin",
       icon: FaLinkedinIn,
       label: "LinkedIn",
       description: t("terminal.openLinkedin"),
-      action: () => window.open("https://www.linkedin.com/in/luistoscanop", "_blank"),
+      action: () =>
+        window.open(PROFILE_INFO.socials.linkedin.url, "_blank", "noopener,noreferrer"),
+    },
+    {
+      id: "scholar",
+      icon: GoogleScholarIcon,
+      label: "Google Scholar",
+      description: t("terminal.openScholar"),
+      action: () =>
+        window.open(PROFILE_INFO.socials.scholar.url, "_blank", "noopener,noreferrer"),
     },
   ];
 
-  // Filter commands based on query (fuzzy-ish matching)
   const filteredCommands = commands.filter((cmd) => {
     if (cmd.divider) {
       return query === "";
@@ -136,15 +176,6 @@ export const Terminal = ({ isOpen, onClose }) => {
 
   const selectableCommands = filteredCommands.filter((c) => !c.divider);
 
-  // Scroll to section helper
-  const scrollToSection = useCallback((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  }, []);
-
-  // Execute selected command
   const executeCommand = useCallback(
     (cmd) => {
       if (cmd && cmd.action) {
@@ -157,22 +188,18 @@ export const Terminal = ({ isOpen, onClose }) => {
     [onClose]
   );
 
-  // Focus input when opened
   useEffect(() => {
     if (isOpen) {
       setQuery("");
       setSelectedIndex(0);
-      // Small delay to allow animation
-      setTimeout(() => inputRef.current?.focus(), 100);
+      setTimeout(() => inputRef.current?.focus(), 80);
     }
   }, [isOpen]);
 
-  // Reset selection when query changes
   useEffect(() => {
     setSelectedIndex(0);
   }, [query]);
 
-  // Keyboard navigation
   useEffect(() => {
     if (!isOpen) return;
 
@@ -180,12 +207,14 @@ export const Terminal = ({ isOpen, onClose }) => {
       switch (e.key) {
         case "ArrowDown":
           e.preventDefault();
+          if (selectableCommands.length === 0) return;
           setSelectedIndex((prev) =>
             prev < selectableCommands.length - 1 ? prev + 1 : 0
           );
           break;
         case "ArrowUp":
           e.preventDefault();
+          if (selectableCommands.length === 0) return;
           setSelectedIndex((prev) =>
             prev > 0 ? prev - 1 : selectableCommands.length - 1
           );
@@ -205,7 +234,6 @@ export const Terminal = ({ isOpen, onClose }) => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, selectedIndex, selectableCommands, executeCommand, onClose]);
 
-  // Scroll selected item into view
   useEffect(() => {
     if (listRef.current) {
       const selected = listRef.current.querySelector("[data-selected='true']");
@@ -219,7 +247,6 @@ export const Terminal = ({ isOpen, onClose }) => {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -229,16 +256,15 @@ export const Terminal = ({ isOpen, onClose }) => {
             onClick={onClose}
           />
 
-          {/* Command Palette Modal */}
           <motion.div
             initial={{ opacity: 0, y: -20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="fixed top-[15vh] left-1/2 -translate-x-1/2 z-[999] w-[92vw] max-w-lg"
+            className="fixed top-[12vh] left-1/2 -translate-x-1/2 z-[999] w-[92vw] max-w-lg"
           >
             <div className="window-tile overflow-hidden shadow-2xl">
-              {/* Title bar */}
+              {/* Barra superior del modal */}
               <div className="flex items-center justify-between px-4 py-2.5 border-b border-border/50">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5 mr-2">
@@ -252,14 +278,15 @@ export const Terminal = ({ isOpen, onClose }) => {
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={onClose}
-                  className="p-1 rounded hover:bg-border/50 transition-colors"
+                  className="p-1 rounded hover:bg-border/50 transition-colors cursor-pointer"
                 >
                   <X className="size-3.5 text-muted" />
                 </button>
               </div>
 
-              {/* Search input */}
+              {/* Buscador */}
               <div className="flex items-center gap-3 px-4 py-3 border-b border-border/30">
                 <Search className="size-4 text-muted shrink-0" />
                 <input
@@ -275,9 +302,9 @@ export const Terminal = ({ isOpen, onClose }) => {
                 </kbd>
               </div>
 
-              {/* Command list */}
-              <div ref={listRef} className="max-h-[50vh] overflow-y-auto py-2">
-                {filteredCommands.length === 0 ? (
+              {/* Lista de acciones */}
+              <div ref={listRef} className="max-h-[52vh] overflow-y-auto py-2">
+                {selectableCommands.length === 0 ? (
                   <div className="flex flex-col items-center gap-2 py-8 text-muted">
                     <HelpCircle className="size-6 opacity-40" />
                     <p className="text-sm">{t("terminal.noResults")}</p>
@@ -301,11 +328,12 @@ export const Terminal = ({ isOpen, onClose }) => {
                     return (
                       <button
                         key={cmd.id}
+                        type="button"
                         data-selected={isSelected}
                         onClick={() => executeCommand(cmd)}
                         onMouseEnter={() => setSelectedIndex(selectableIndex)}
                         className={cn(
-                          "w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors",
+                          "w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors cursor-pointer",
                           isSelected
                             ? "bg-primary/10 text-foreground"
                             : "text-muted hover:text-foreground"
@@ -331,10 +359,12 @@ export const Terminal = ({ isOpen, onClose }) => {
                 )}
               </div>
 
-              {/* Footer hint */}
-              <div className="flex items-center justify-between px-4 py-2 border-t border-border/30 text-[10px] font-mono text-muted/50">
-                <span>↑↓ {t("terminal.navigate")} · ↵ {t("terminal.select")}</span>
-                <span>Ctrl+K</span>
+              {/* Pie de ayuda */}
+              <div className="flex items-center justify-between px-4 py-2 border-t border-border/30 text-[10px] font-mono text-muted/60">
+                <span>
+                  ↑↓ {t("terminal.navigate")} · ↵ {t("terminal.select")}
+                </span>
+                <span>{shortcutLabel}</span>
               </div>
             </div>
           </motion.div>
@@ -343,3 +373,5 @@ export const Terminal = ({ isOpen, onClose }) => {
     </AnimatePresence>
   );
 };
+
+export default Terminal;

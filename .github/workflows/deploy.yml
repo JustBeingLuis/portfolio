@@ -24,12 +24,12 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 22
           cache: 'npm'
           cache-dependency-path: ./portfolio/package-lock.json
       - name: Install dependencies
         working-directory: ./portfolio
-        run: npm install
+        run: npm ci
       - name: Build project
         working-directory: ./portfolio
         run: npm run build

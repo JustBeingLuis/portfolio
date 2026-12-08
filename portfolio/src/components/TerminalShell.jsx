@@ -1,44 +1,39 @@
-import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import CommandLine from './CommandLine';
-import StatusBar from './StatusBar';
-import Navbar from './Navbar';
-import HeroSection from './HeroSection';
-import AboutMe from './AboutMe';
-import Skills from './Skills';
-import Projects from './projects';
-import Contact from './Contact';
+import { AnimatePresence, motion } from "motion/react";
+import { PROFILE_INFO } from "@/config/profileData";
+import CommandLine from "./CommandLine";
+import StatusBar from "./StatusBar";
+import Navbar from "./Navbar";
+import HeroSection from "./HeroSection";
+import AboutMe from "./AboutMe";
+import Publications from "./Publications";
+import Skills from "./Skills";
+import Projects from "./Projects";
+import Contact from "./Contact";
 
-export const TerminalShell = ({ onOpenCommandPalette }) => {
-  const [activeSection, setActiveSection] = useState('hero');
-  const [currentCommand, setCurrentCommand] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
+const SECTION_COMMANDS = {
+  hero: "cd ~",
+  about: "cd ~/about && cat profile.md",
+  publications: "cd ~/research && cat publications.bib",
+  skills: "sys-status --modules",
+  projects: "cd ~/projects && ls -la",
+  contact: "curl --socials",
+};
 
-  // Mapping of sections to their terminal commands
-  const sectionCommands = {
-    hero: 'cd ~',
-    about: 'cd about && cat profile.md',
-    skills: 'sys-status --modules',
-    projects: 'cd ~/projects && ls -la',
-    contact: 'curl --socials'
-  };
-
-  const handleSectionChange = (sectionId) => {
-    if (sectionId === activeSection) return;
-    
-    // Start typing the new command
-    setCurrentCommand(sectionCommands[sectionId] || `cd ${sectionId}`);
-    setIsTyping(true);
-    setActiveSection(sectionId);
-  };
-
-  const handleTypingComplete = React.useCallback(() => {
-    setIsTyping(false);
-  }, []);
+export const TerminalShell = ({
+  activeSection,
+  hasNavigated,
+  onSectionChange,
+  onOpenCommandPalette,
+  isDarkMode,
+  onToggleTheme,
+}) => {
+  const currentCommand = hasNavigated
+    ? SECTION_COMMANDS[activeSection] || `cd ~/${activeSection}`
+    : "";
 
   return (
     <div className="terminal-shell">
-      {/* Title Bar */}
+      {/* Barra de título estilo ventana de terminal */}
       <div className="terminal-titlebar">
         <div className="flex gap-2 mr-4">
           <div className="w-3 h-3 rounded-full bg-red-500/80" />
@@ -46,78 +41,89 @@ export const TerminalShell = ({ onOpenCommandPalette }) => {
           <div className="w-3 h-3 rounded-full bg-green-500/80" />
         </div>
         <div className="text-sm font-mono text-[hsl(var(--muted-foreground))] flex-1 text-center font-semibold">
-          luism@portfolio: ~
+          {PROFILE_INFO.terminalPrompt}: ~
         </div>
       </div>
 
-      {/* Tabs (Navbar refactored) */}
+      {/* Pestañas de navegación */}
       <div className="terminal-tabs">
-        <Navbar 
-          activeSection={activeSection} 
-          onSectionChange={handleSectionChange} 
+        <Navbar
+          activeSection={activeSection}
+          onSectionChange={onSectionChange}
+          isDarkMode={isDarkMode}
+          onToggleTheme={onToggleTheme}
         />
       </div>
 
-      {/* Terminal Body */}
+      {/* Cuerpo principal de la terminal (sin bloqueo en blanco durante el tipeo) */}
       <div className="terminal-body relative">
-        <CommandLine 
-          command={currentCommand} 
-          onTypingComplete={handleTypingComplete} 
-        />
-        
-        <div className="flex-1 w-full mt-4">
+        <CommandLine command={currentCommand} />
+
+        <div className="flex-1 w-full mt-2">
           <AnimatePresence mode="wait">
-            {!isTyping && activeSection === 'hero' && (
+            {activeSection === "hero" && (
               <motion.div
                 key="hero"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22 }}
+                className="h-full"
               >
-                <HeroSection />
+                <HeroSection onNavigate={onSectionChange} />
               </motion.div>
             )}
-            {!isTyping && activeSection === 'about' && (
+            {activeSection === "about" && (
               <motion.div
                 key="about"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22 }}
               >
                 <AboutMe />
               </motion.div>
             )}
-            {!isTyping && activeSection === 'skills' && (
+            {activeSection === "publications" && (
+              <motion.div
+                key="publications"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22 }}
+              >
+                <Publications />
+              </motion.div>
+            )}
+            {activeSection === "skills" && (
               <motion.div
                 key="skills"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22 }}
               >
                 <Skills />
               </motion.div>
             )}
-            {!isTyping && activeSection === 'projects' && (
+            {activeSection === "projects" && (
               <motion.div
                 key="projects"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22 }}
               >
                 <Projects />
               </motion.div>
             )}
-            {!isTyping && activeSection === 'contact' && (
+            {activeSection === "contact" && (
               <motion.div
                 key="contact"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22 }}
               >
                 <Contact />
               </motion.div>
@@ -126,11 +132,13 @@ export const TerminalShell = ({ onOpenCommandPalette }) => {
         </div>
       </div>
 
-      {/* Status Bar */}
-      <StatusBar 
-        activeSection={activeSection} 
-        onOpenCommandPalette={onOpenCommandPalette} 
+      {/* Barra de estado inferior */}
+      <StatusBar
+        activeSection={activeSection}
+        onOpenCommandPalette={onOpenCommandPalette}
       />
     </div>
   );
 };
+
+export default TerminalShell;

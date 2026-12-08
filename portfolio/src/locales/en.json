@@ -2,168 +2,177 @@
   "navbar": {
     "home": "Home",
     "about": "About",
+    "publications": "Publications",
     "skills": "Skills",
     "projects": "Projects",
     "contact": "Contact"
   },
   "hero": {
-    "status": "Available for Work",
     "roles": {
       "dev": "Full Stack Developer",
-      "research": "Applied Researcher",
-      "ai": "AI Enthusiast"
+      "research": "Computational Imaging Researcher",
+      "ai": "AI & Computer Vision Researcher"
     },
-    "viewWork": "View My Work",
-    "scroll": "Scroll",
     "getInTouch": "GET_IN_TOUCH",
-    "queryProjects": "QUERY_PROJECTS"
+    "queryProjects": "QUERY_PROJECTS",
+    "viewPublications": "VIEW_PUBLICATIONS"
   },
   "about": {
-    "title1": "About",
-    "title2": "Me",
-    "subtitle": "Discover my journey, passion, and expertise in technology",
-    "professionTitle": "Computer Science Professional",
+    "professionTitle": "Systems Engineer",
+    "systemEngineer": "Applied Researcher & Full Stack Developer",
     "university": "Universidad Industrial de Santander",
-    "description": "Computer Science professional with a strong focus on web development and applied research. Currently a candidate for a Master's degree in Computer Science. I create modern user interfaces using React, Tailwind CSS, SQL, and apply Python, TensorFlow, PyTorch, and MATLAB in AI and data-driven research projects.",
+    "description": "Systems Engineer and current M.Sc. student in Systems and Information Engineering at UIS, conducting research with the Inverse Problems Research Group (PIGROUP) since 2024. I bridge applied research in Computational Imaging, Computer Vision, Time-Reversed Imaging, Diffusion Models, and Visual Language Models (VLMs)—using Python, PyTorch, TensorFlow, and MATLAB—with scalable Full Stack software engineering using React, TypeScript, Django, Node.js, Docker, and SQL/NoSQL databases.",
     "location": "Bucaramanga, Colombia",
-    "available": "Available for work",
-    "contactBtn": "Contact Me",
-    "downloadBtn": "Download CV",
-    "msc": "M.Sc. Candidate in Computer Science",
-    "present": "Present",
-    "bsc": "B.Sc. in Computer Science",
-    "systemEngineer": "System Engineer",
-    "bilingual": "Bilingual (ES/EN)",
-    "quote": "\"Building scalable systems and modern interfaces with a touch of magic.\"",
+    "downloadBtn": "Download CV (EN)",
+    "msc": "M.Sc. Student in Systems and Information Engineering",
+    "mscPeriod": "Aug 2026 - Present",
+    "present": "Aug 2026 - Present",
+    "bsc": "B.Sc. in Systems Engineering (GPA: 4.50 / 5.00)",
+    "bscPeriod": "Aug 2022 - Jul 2026",
+    "bilingual": "ES (Native) • EN (Working) • FR (Basic A1)",
+    "languages": "ES (Native) • EN (Working) • FR (Basic A1)",
+    "quote": "\"Bridging computer vision and AI research with modern, scalable software engineering.\"",
     "professionalProfile": "Professional Profile",
+    "experienceTitle": "Research Experience",
+    "expRole": "AI & Computer Vision Researcher",
+    "expGroup": "Inverse Problems Research Group (PIGROUP) — UIS",
+    "expPeriod": "Oct 2024 - Present",
+    "expSummary": "Fine-tuned deep detectors on modulo images (F1 > 96% bypassing HDR reconstruction) and engineered VLM-guided constrained diffusion pipelines from thermal traces (PSNR 18.57 dB, SSIM 0.79).",
     "educationTitle": "Education",
     "methodologyTitle": "Methodology",
-    "coreCompetencies": "Core Competencies",
-    "focusAreas": "Focus Areas & Roles",
-    "researchSub": "AI & ML • Optimization",
-    "devSub": "React • Python • Tailwind",
-    "competencies": {
-      "problemSolving": "Problem Solving",
-      "research": "Research",
-      "leadership": "Leadership",
-      "teamCollab": "Team Collaboration",
-      "criticalThinking": "Critical Thinking",
-      "innovation": "Innovation"
-    },
     "methodology": {
-      "1": "Rigorous Applied Research (AI & ML)",
-      "2": "Data-Driven Problem Solving",
-      "3": "Modern & Interactive Web Development (React, Tailwind)",
-      "4": "Optimized & Scalable Architectures"
+      "1": "Applied Research in Computational Imaging, VLMs & Deep Learning",
+      "2": "Mathematical Modeling & Reproducible Data-Driven Experimentation",
+      "3": "Modern Full Stack Development (React, TypeScript, Django, Node.js)",
+      "4": "Clean, Scalable & User-Centric Software Architectures"
+    }
+  },
+  "publications": {
+    "subtitle": "Peer-reviewed international conference papers and preprints in Computational Imaging, Computer Vision, and Deep Learning.",
+    "totalCount": "indexed publications",
+    "types": {
+      "conference": "Peer-Reviewed Conference",
+      "preprint": "Preprint"
+    },
+    "actions": {
+      "viewDoi": "DOI / IEEE",
+      "viewArxiv": "ARXIV",
+      "viewCode": "CODE",
+      "scholarProfile": "View Google Scholar Profile"
+    },
+    "items": {
+      "icip-2026-thermal-traces": {
+        "summary": "Reconstructing past scenes and human interactions from residual thermal traces using Visual Language Models (VLMs) under the Time-Reversed Imaging paradigm."
+      },
+      "arxiv-2026-myopic-vision": {
+        "summary": "Gradient-regularized deep learning approach built on a U-Net architecture to counteract spherical defocus aberrations and restore visual clarity for myopic vision."
+      },
+      "arxiv-2026-time-reversed-hei": {
+        "summary": "Multimodal framework and benchmark (TRACE-HEI) leveraging thermal, UV, and RGB traces to reconstruct past human-environment interactions via vision-language-guided diffusion models."
+      },
+      "stsiva-2025-modulo-drones": {
+        "summary": "Robust object and drone detection under extreme high-illumination conditions by fine-tuning deep detectors directly on wrap-around modulo images without sensor saturation."
+      }
     }
   },
   "skills": {
-    "title1": "My",
-    "title2": "Skills",
-    "subtitle": "Technologies and tools I use to create complete solutions",
-    "filters": {
-      "all": "All",
-      "frontend": "Frontend",
-      "backend": "Backend",
-      "research": "Research",
-      "tools": "Tools"
-    },
-    "categories": {
-      "frontend": {
-        "title": "Frontend Development",
-        "description": "Creating modern and responsive user interfaces"
-      },
-      "backend": {
-        "title": "Backend & Databases",
-        "description": "Server-side development and data management"
-      },
-      "research": {
-        "title": "Data Science & Research",
-        "description": "Data analysis and scientific computing"
-      },
-      "tools": {
-        "title": "Tools & Workflow",
-        "description": "Development and design tools"
-      }
-    },
-    "levels": {
-      "Advanced": "Advanced",
-      "Intermediate": "Intermediate"
-    },
-    "status": "sys-status --modules",
-    "systemArch": "System Architecture",
     "modules": {
       "frontend": {
         "title": "Frontend Interfaces",
         "status": "ONLINE",
-        "desc": "Building responsive, high-performance web applications."
+        "desc": "Building interactive, type-safe, and responsive web applications."
       },
       "research": {
-        "title": "Data & Research",
-        "desc": "Scientific computing & analysis",
-        "cpu": "CPU Load",
-        "python": "AI & ML Data pipelines",
-        "matlab": "Scientific simulation",
+        "title": "Data, AI & Research",
+        "desc": "Computational imaging, computer vision & deep learning",
+        "cpu": "Compute Load",
+        "python": "Scientific & AI ecosystem",
+        "pytorch": "Deep learning, diffusion & VLMs",
+        "tensorflow": "Neural networks & training",
+        "opencv": "Computer vision & image processing",
+        "matlab": "Numerical & optical simulation",
         "r": "Statistical analysis"
       },
       "backend": {
-        "title": "Backend & DB",
-        "desc": "Data persistence & APIs",
-        "status": "CONNECTED"
+        "title": "Backend & Databases",
+        "desc": "REST APIs, business logic & data persistence",
+        "status": "ACTIVE"
       },
       "env": {
-        "title": "Environment",
-        "desc": "DevOps & Workflow tools"
+        "title": "Environment & DevOps",
+        "desc": "Containers, version control, code editing & UI design"
       }
     }
   },
   "projects": {
-    "title1": "My",
-    "title2": "Projects",
-    "subtitle": "A collection of projects that showcase my skills and passion for development",
     "featured": "Featured",
     "noDescription": "This project does not have a description available.",
-    "viewGithub": "View on GitHub",
-    "showMore": "Show More",
-    "showLess": "Show Less",
     "noTechStack": "No tech stack listed",
-    "source": "SOURCE"
+    "source": "SOURCE",
+    "apiSource": "API SOURCE",
+    "liveDemo": "LIVE DEMO",
+    "readPaper": "PAPER (DOI)",
+    "items": {
+      "diffusionPokemon": {
+        "description": "PyTorch implementation of a Denoising Diffusion Probabilistic Model (DDPM) that generates Pokémon sprites from pure Gaussian noise using a custom Self-Attention U-Net."
+      },
+      "moduloDroneDetection": {
+        "description": "Official code and experimental resources for the IEEE XXV STSIVA 2025 paper on robust high-dynamic-range drone detection under extreme illumination using modulo images."
+      },
+      "taskFlow": {
+        "description": "Full Stack smart task management platform (React, TypeScript, and RESTful API) integrating Google Gemini API to automatically structure and create tasks from natural language, featuring Supabase JWT/RLS security and Docker containerization."
+      },
+      "coworkingHub": {
+        "description": "Web application for comprehensive coworking space management, availability tracking, and user booking administration."
+      },
+      "rabbitMqService": {
+        "description": "Event-driven distributed system implementing the Producer-Consumer pattern with RabbitMQ as centralized message broker, orchestrating polyglot microservices (Python, Java, and Node.js) via Docker Compose."
+      },
+      "biblioMatch": {
+        "description": "Academic web platform built with Django enabling students and users to search, manage, rate, and review bibliographic resources in a digital university library."
+      },
+      "deepWine": {
+        "description": "Machine learning study classifying red wine quality from physicochemical attributes, benchmarking supervised (Random Forest, DNN, Decision Tree) and unsupervised (K-Means, DBSCAN) models."
+      },
+      "escapeFromHades": {
+        "description": "Interactive wiki-style website inspired by the video game HADES, developed for the Web Programming course at Universidad Industrial de Santander (UIS)."
+      }
+    }
   },
   "contact": {
-    "title1": "Let's",
-    "title2": "Connect",
-    "subtitle": "Have a project in mind or just want to say hello? I'm always open to discussing new opportunities and ideas.",
-    "reachMe": "Reach me at",
-    "sendEmail": "Send an Email",
+    "subtitle": "Interested in collaborating on research, software engineering, or new ideas? Reach out through any of these channels.",
+    "reachMe": "Contact Emails",
+    "personalEmailLabel": "Personal / Professional Email",
+    "academicEmailLabel": "Institutional / Academic Email (UIS)",
+    "sendEmail": "Send",
     "copy": "Copy",
     "copied": "Copied",
     "basedIn": "Based in",
     "locationValue": "Bucaramanga, Colombia",
-    "remote": "— Open to remote opportunities worldwide",
-    "publications": "Publications",
+    "remote": "— Open to remote collaborations and opportunities worldwide",
+    "publications": "Academic Publications",
     "phone": "Phone"
-  },
-  "footer": {
-    "rights": "All rights reserved.",
-    "builtWith": "Built with React, Tailwind CSS & Vite"
   },
   "terminal": {
     "title": "Command Palette",
-    "placeholder": "Search actions...",
+    "placeholder": "Search section or action...",
     "noResults": "No results found",
     "navigate": "navigate",
-    "select": "select",
-    "openPalette": "Open command palette",
-    "homeDesc": "Go to the top of the page",
-    "aboutDesc": "Learn about my background",
-    "skillsDesc": "View my tech stack",
-    "projectsDesc": "Browse my projects",
-    "contactDesc": "Get in touch with me",
+    "select": "execute",
+    "homeDesc": "Go to the main terminal screen",
+    "aboutDesc": "View professional profile, education, and languages",
+    "publicationsDesc": "Browse my peer-reviewed papers on IEEE and arXiv",
+    "skillsDesc": "Inspect my AI, Frontend, and Backend stack",
+    "projectsDesc": "Explore my software and research repositories",
+    "contactDesc": "View emails, professional profiles, and phone",
     "toggleTheme": "Toggle Theme",
     "toggleThemeDesc": "Switch between dark and light mode",
-    "switchLang": "Switch language",
-    "openGithub": "Open my GitHub profile",
-    "openLinkedin": "Open my LinkedIn profile",
+    "switchLang": "Switch interface language",
+    "openGithub": "Open my GitHub profile (@JustBeingLuis)",
+    "openLinkedin": "Open my LinkedIn profile (@luistoscanop)",
+    "openScholar": "Open my Google Scholar profile",
+    "downloadCv": "Download CV",
+    "downloadCvDesc": "Open or download my PDF resume",
     "status": {
       "ready": "READY",
       "processing": "PROCESSING"
@@ -171,5 +180,40 @@
   },
   "boot": {
     "skip": "click or press any key to skip"
+  },
+  "notFound": {
+    "title": "Path not found",
+    "description": "The directory or page you are looking for does not exist or has been moved.",
+    "backHome": "Back to Home"
+  },
+  "seo": {
+    "hero": {
+      "title": "Luis Toscano-Palomino — Computational Imaging Researcher & Full Stack Developer",
+      "description": "Official portfolio of Luis Mario Toscano Palomino (UIS): applied research in Computational Imaging, Time-Reversed Imaging, VLMs, and Full Stack software engineering."
+    },
+    "about": {
+      "title": "About & Education — Luis Toscano-Palomino | UIS & PIGROUP",
+      "description": "Systems Engineer (GPA 4.50/5.00), M.Sc. student at UIS, and AI & Computer Vision Researcher at the Inverse Problems Research Group (PIGROUP)."
+    },
+    "publications": {
+      "title": "Scientific Publications (IEEE ICIP, STSIVA, arXiv) — Luis Toscano-Palomino",
+      "description": "Peer-reviewed IEEE papers and arXiv preprints by Luis Toscano-Palomino on Time-Reversed Imaging, thermal traces with VLMs, modulo imaging, and myopic vision."
+    },
+    "skills": {
+      "title": "Technical Stack (PyTorch, React, TypeScript, Django, Docker) — Luis Toscano-Palomino",
+      "description": "Technical expertise spanning Deep Learning & Computer Vision (PyTorch, TensorFlow, OpenCV, MATLAB) and Full Stack development (React, TypeScript, Django, Node.js, Docker)."
+    },
+    "projects": {
+      "title": "Software & AI Projects — Luis Toscano-Palomino",
+      "description": "Curated projects in PyTorch (DDPM diffusion models, modulo-image drone detection), polyglot RabbitMQ microservices, Gemini API task automation, and Django."
+    },
+    "contact": {
+      "title": "Academic & Professional Contact — Luis Toscano-Palomino",
+      "description": "Direct personal and institutional (UIS) contact emails, Google Scholar, GitHub, and LinkedIn profiles of Luis Mario Toscano Palomino."
+    },
+    "notFound": {
+      "title": "404 Path Not Found — Luis Toscano-Palomino",
+      "description": "The requested path does not exist on Luis Toscano-Palomino's portfolio."
+    }
   }
 }

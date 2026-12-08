@@ -2,170 +2,218 @@
   "navbar": {
     "home": "Accueil",
     "about": "À propos",
+    "publications": "Publications",
     "skills": "Compétences",
     "projects": "Projets",
     "contact": "Contact"
   },
   "hero": {
-    "status": "Disponible pour travailler",
     "roles": {
       "dev": "Développeur Full Stack",
-      "research": "Chercheur Appliqué",
-      "ai": "Passionné d'IA"
+      "research": "Chercheur en Imagerie Computationnelle",
+      "ai": "Chercheur en IA et Vision par Ordinateur"
     },
-    "viewWork": "Voir mon travail",
-    "scroll": "Défiler",
     "getInTouch": "CONTACTER",
-    "queryProjects": "VOIR_PROJETS"
+    "queryProjects": "VOIR_PROJETS",
+    "viewPublications": "VOIR_PUBLICATIONS"
   },
   "about": {
-    "title1": "À",
-    "title2": "Propos",
-    "subtitle": "Découvrez mon parcours, ma passion et mon expertise technologique",
-    "professionTitle": "Professionnel en Informatique",
+    "professionTitle": "Ingénieur des Systèmes",
+    "systemEngineer": "Chercheur Appliqué & Développeur Full Stack",
     "university": "Universidad Industrial de Santander",
-    "description": "Professionnel en informatique avec une forte orientation vers le développement web et la recherche appliquée. Actuellement candidat à la maîtrise en informatique. Je crée des interfaces utilisateur modernes en utilisant React, Tailwind CSS, SQL, et j'applique Python, TensorFlow, PyTorch et MATLAB dans des projets de recherche en IA basés sur les données.",
+    "description": "Ingénieur des Systèmes et actuellement étudiant en Master d'Ingénierie des Systèmes et de l'Information à l'UIS, chercheur au sein du Groupe de Recherche sur les Problèmes Inverses (PIGROUP) depuis 2024. Je combine la recherche appliquée en Imagerie Computationnelle, Vision par Ordinateur, Time-Reversed Imaging, Modèles de Diffusion et VLMs — avec Python, PyTorch, TensorFlow et MATLAB — et le génie logiciel Full Stack évolutif avec React, TypeScript, Django, Node.js, Docker et les bases SQL/NoSQL.",
     "location": "Bucaramanga, Colombie",
-    "available": "Disponible pour travailler",
-    "contactBtn": "Contactez-moi",
-    "downloadBtn": "Télécharger CV",
-    "msc": "Candidat à la Maîtrise en Informatique",
-    "present": "Présent",
-    "bsc": "Licence en Informatique",
-    "systemEngineer": "Ingénieur Systèmes",
-    "bilingual": "Bilingue (ES/EN)",
-    "quote": "\"Construire des systèmes évolutifs et des interfaces modernes avec une touche de magie.\"",
+    "downloadBtn": "Télécharger CV (EN)",
+    "msc": "Étudiant en Master en Ingénierie des Systèmes et de l'Information",
+    "mscPeriod": "Août 2026 - Présent",
+    "present": "Août 2026 - Présent",
+    "bsc": "Ingénieur des Systèmes (Moyenne : 4.50 / 5.00)",
+    "bscPeriod": "Août 2022 - Juil. 2026",
+    "bilingual": "ES (Natif) • EN (Fonctionnel) • FR (Débutant A1)",
+    "languages": "ES (Natif) • EN (Fonctionnel) • FR (Débutant A1)",
+    "quote": "\"Relier la recherche en vision par ordinateur et IA au génie logiciel moderne et évolutif.\"",
     "professionalProfile": "Profil Professionnel",
+    "experienceTitle": "Expérience de Recherche",
+    "expRole": "Chercheur en IA et Vision par Ordinateur",
+    "expGroup": "Groupe de Recherche sur les Problèmes Inverses (PIGROUP) — UIS",
+    "expPeriod": "Oct. 2024 - Présent",
+    "expSummary": "Ajustement fin de modèles profonds sur images modulo (F1 > 96 % sans reconstruction HDR) et pipelines de diffusion contrainte guidés par VLMs à partir de traces thermiques (PSNR 18.57 dB, SSIM 0.79).",
     "educationTitle": "Éducation",
     "methodologyTitle": "Méthodologie",
-    "coreCompetencies": "Compétences Clés",
-    "focusAreas": "Domaines de Concentration & Rôles",
-    "researchSub": "IA & ML • Optimisation",
-    "devSub": "React • Python • Tailwind",
-    "competencies": {
-      "problemSolving": "Résolution de Problèmes",
-      "research": "Recherche",
-      "leadership": "Leadership",
-      "teamCollab": "Collaboration",
-      "criticalThinking": "Esprit Critique",
-      "innovation": "Innovation"
-    },
     "methodology": {
-      "1": "Recherche Appliquée Rigoureuse (IA & ML)",
-      "2": "Résolution de Problèmes Basée sur les Données",
-      "3": "Développement Web Moderne et Interactif (React, Tailwind)",
-      "4": "Architectures Optimisées et Évolutives"
+      "1": "Recherche Appliquée en Imagerie Computationnelle, VLMs et Deep Learning",
+      "2": "Modélisation Mathématique et Expérimentation Reproductible",
+      "3": "Développement Full Stack Moderne (React, TypeScript, Django, Node.js)",
+      "4": "Architectures Logicielles Propres, Évolutives et Centrées Utilisateur"
+    }
+  },
+  "publications": {
+    "subtitle": "Articles scientifiques dans des conférences internationales à comité de lecture et prépublications en Imagerie Computationnelle, Vision par Ordinateur et Apprentissage Profond.",
+    "totalCount": "publications indexées",
+    "types": {
+      "conference": "Conférence avec Comité",
+      "preprint": "Prépublication"
+    },
+    "actions": {
+      "viewDoi": "DOI / IEEE",
+      "viewArxiv": "ARXIV",
+      "viewCode": "CODE",
+      "scholarProfile": "Voir le profil Google Scholar"
+    },
+    "items": {
+      "icip-2026-thermal-traces": {
+        "summary": "Reconstruction de scènes et d'interactions passées à partir de traces thermiques résiduelles à l'aide de Modèles de Langage Visuel (VLMs) selon le paradigme Time-Reversed Imaging."
+      },
+      "arxiv-2026-myopic-vision": {
+        "summary": "Méthode d'apprentissage profond régularisée par le gradient sur une architecture U-Net pour compenser les aberrations de défocalisation sphérique en vision myope."
+      },
+      "arxiv-2026-time-reversed-hei": {
+        "summary": "Cadre multimodal et benchmark (TRACE-HEI) exploitant des traces thermiques, UV et RGB pour reconstruire des interactions humain-environnement passées via des modèles de diffusion guidés par vision-langage."
+      },
+      "stsiva-2025-modulo-drones": {
+        "summary": "Détection robuste d'objets et de drones sous forte illumination en ajustant des détecteurs profonds directement sur des images modulo sans saturation du capteur."
+      }
     }
   },
   "skills": {
-    "title1": "Mes",
-    "title2": "Compétences",
-    "subtitle": "Technologies et outils que j'utilise pour créer des solutions complètes",
-    "filters": {
-      "all": "Toutes",
-      "frontend": "Frontend",
-      "backend": "Backend",
-      "research": "Recherche",
-      "tools": "Outils"
-    },
-    "categories": {
-      "frontend": {
-        "title": "Développement Frontend",
-        "description": "Création d'interfaces modernes et réactives"
-      },
-      "backend": {
-        "title": "Backend et Bases de Données",
-        "description": "Développement côté serveur et gestion des données"
-      },
-      "research": {
-        "title": "Science des Données et Recherche",
-        "description": "Analyse de données et informatique scientifique"
-      },
-      "tools": {
-        "title": "Outils et Flux",
-        "description": "Outils de développement et de conception"
-      }
-    },
-    "levels": {
-      "Advanced": "Avancé",
-      "Intermediate": "Intermédiaire"
-    },
-    "status": "sys-status --modules",
-    "systemArch": "Architecture du Système",
     "modules": {
       "frontend": {
         "title": "Interfaces Frontend",
         "status": "EN LIGNE",
-        "desc": "Création d'applications web réactives et performantes."
+        "desc": "Création d'applications web interactives, typées et réactives."
       },
       "research": {
-        "title": "Données & Recherche",
-        "desc": "Informatique et analyse scientifiques",
-        "cpu": "Charge CPU",
-        "python": "Pipelines de données IA & ML",
-        "matlab": "Simulation scientifique",
+        "title": "Données, IA & Recherche",
+        "desc": "Imagerie computationnelle, vision et apprentissage profond",
+        "cpu": "Charge de Calcul",
+        "python": "Écosystème scientifique et IA",
+        "pytorch": "Deep learning, diffusion et VLMs",
+        "tensorflow": "Réseaux de neurones et entraînement",
+        "opencv": "Vision par ordinateur et traitement",
+        "matlab": "Simulation numérique et optique",
         "r": "Analyse statistique"
       },
       "backend": {
-        "title": "Backend & BDD",
-        "desc": "Persistance des données & APIs",
-        "status": "CONNECTÉ"
+        "title": "Backend & Bases de Données",
+        "desc": "APIs REST, logique métier et persistance des données",
+        "status": "ACTIF"
       },
       "env": {
-        "title": "Environnement",
-        "desc": "Outils DevOps & Flux de travail"
+        "title": "Environnement & DevOps",
+        "desc": "Conteneurs, contrôle de version, édition et design UI"
       }
     }
   },
   "projects": {
-    "title1": "Mes",
-    "title2": "Projets",
-    "subtitle": "Une collection de projets qui montrent mes compétences et ma passion pour le développement",
     "featured": "En Vedette",
     "noDescription": "Ce projet n'a pas de description disponible.",
-    "viewGithub": "Voir sur GitHub",
-    "showMore": "Voir plus",
-    "showLess": "Voir moins",
     "noTechStack": "Aucune pile technologique listée",
-    "source": "CODE SOURCE"
+    "source": "CODE SOURCE",
+    "apiSource": "CODE API",
+    "liveDemo": "DÉMO LIVE",
+    "readPaper": "ARTICLE (DOI)",
+    "items": {
+      "diffusionPokemon": {
+        "description": "Implémentation PyTorch d'un Modèle Probabiliste de Diffusion par Débruitage (DDPM) générant des sprites Pokémon à partir de bruit pur via un U-Net personnalisé avec Self-Attention."
+      },
+      "moduloDroneDetection": {
+        "description": "Code officiel et ressources expérimentales de l'article IEEE XXV STSIVA 2025 sur la détection robuste de drones sous forte illumination à l'aide d'images modulo."
+      },
+      "taskFlow": {
+        "description": "Plateforme Full Stack intelligente de gestion de tâches (React, TypeScript et API RESTful) intégrant l'API Google Gemini pour structurer et créer automatiquement des tâches depuis le langage naturel, avec sécurité JWT/RLS sur Supabase et conteneurisation Docker."
+      },
+      "coworkingHub": {
+        "description": "Application web pour la gestion complète d'espaces de coworking, le suivi des disponibilités et l'administration des réservations."
+      },
+      "rabbitMqService": {
+        "description": "Système distribué orienté événements selon le patron Producteur-Consommateur avec RabbitMQ comme courtier central, orchestrant des microservices polyglottes (Python, Java et Node.js) via Docker Compose."
+      },
+      "biblioMatch": {
+        "description": "Plateforme web académique développée avec Django permettant de rechercher, gérer, noter et commenter des ressources bibliographiques dans une bibliothèque numérique universitaire."
+      },
+      "deepWine": {
+        "description": "Projet d'apprentissage automatique classifiant la qualité du vin rouge selon ses attributs physico-chimiques, comparant des modèles supervisés (Random Forest, DNN, Decision Tree) et non supervisés (K-Means, DBSCAN)."
+      },
+      "escapeFromHades": {
+        "description": "Site web interactif de type wiki inspiré du jeu vidéo HADES, réalisé pour le cours de Programmation Web à l'Universidad Industrial de Santander (UIS)."
+      }
+    }
   },
   "contact": {
-    "title1": "Contactez",
-    "title2": "Moi",
-    "subtitle": "Vous avez une question ou vous voulez travailler ensemble ? J'aimerais beaucoup vous entendre.",
-    "reachMe": "Contactez-moi à",
-    "sendEmail": "Envoyer un Email",
+    "subtitle": "Intéressé par une collaboration en recherche, génie logiciel ou un nouveau projet ? Contactez-moi via l'un de ces canaux.",
+    "reachMe": "Emails de contact",
+    "personalEmailLabel": "Email Personnel / Professionnel",
+    "academicEmailLabel": "Email Institutionnel / Académique (UIS)",
+    "sendEmail": "Envoyer",
     "copy": "Copier",
     "copied": "Copié",
     "basedIn": "Basé à",
     "locationValue": "Bucaramanga, Colombie",
-    "remote": "— Ouvert aux opportunités à distance",
-    "publications": "Publications",
+    "remote": "— Ouvert aux collaborations et opportunités à distance",
+    "publications": "Publications Académiques",
     "phone": "Téléphone"
-  },
-  "footer": {
-    "rights": "Tous droits réservés.",
-    "builtWith": "Construit avec React, Tailwind CSS et Vite"
   },
   "terminal": {
     "title": "Palette de Commandes",
-    "placeholder": "Rechercher des actions...",
+    "placeholder": "Rechercher une section ou action...",
     "noResults": "Aucun résultat trouvé",
     "navigate": "naviguer",
-    "select": "sélectionner",
-    "openPalette": "Ouvrir la palette de commandes",
-    "homeDesc": "Aller en haut de la page",
-    "aboutDesc": "En savoir plus sur moi",
-    "skillsDesc": "Voir mes technologies",
-    "projectsDesc": "Parcourir mes projets",
-    "contactDesc": "Me contacter",
+    "select": "exécuter",
+    "homeDesc": "Aller à l'écran principal du terminal",
+    "aboutDesc": "Voir mon profil, ma formation et mes langues",
+    "publicationsDesc": "Parcourir mes articles scientifiques sur IEEE et arXiv",
+    "skillsDesc": "Inspecter mes technologies IA, Frontend et Backend",
+    "projectsDesc": "Explorer mes dépôts logiciels et de recherche",
+    "contactDesc": "Voir mes emails, réseaux professionnels et téléphone",
     "toggleTheme": "Changer le Thème",
-    "toggleThemeDesc": "Basculer entre le mode sombre et clair",
-    "switchLang": "Changer de langue",
-    "openGithub": "Ouvrir mon profil GitHub",
-    "openLinkedin": "Ouvrir mon profil LinkedIn"
+    "toggleThemeDesc": "Basculer entre le mode sombre et le mode clair",
+    "switchLang": "Changer la langue de l'interface",
+    "openGithub": "Ouvrir mon profil GitHub (@JustBeingLuis)",
+    "openLinkedin": "Ouvrir mon profil LinkedIn (@luistoscanop)",
+    "openScholar": "Ouvrir mon profil Google Scholar",
+    "downloadCv": "Télécharger CV",
+    "downloadCvDesc": "Ouvrir ou télécharger mon CV en PDF",
+    "status": {
+      "ready": "PRÊT",
+      "processing": "EN COURS"
+    }
   },
   "boot": {
     "skip": "cliquez ou appuyez sur une touche pour passer"
+  },
+  "notFound": {
+    "title": "Chemin introuvable",
+    "description": "Le répertoire ou la page que vous recherchez n'existe pas ou a été déplacé.",
+    "backHome": "Retour à l'accueil"
+  },
+  "seo": {
+    "hero": {
+      "title": "Luis Toscano-Palomino — Chercheur en Imagerie Computationnelle & Développeur Full Stack",
+      "description": "Portfolio officiel de Luis Mario Toscano Palomino (UIS) : recherche appliquée en Imagerie Computationnelle, Time-Reversed Imaging, VLMs et génie logiciel Full Stack."
+    },
+    "about": {
+      "title": "À propos & Formation — Luis Toscano-Palomino | UIS & PIGROUP",
+      "description": "Ingénieur des Systèmes (Moyenne 4.50/5.00), étudiant en Master à l'UIS et chercheur en IA et Vision par Ordinateur au sein du groupe PIGROUP."
+    },
+    "publications": {
+      "title": "Publications Scientifiques (IEEE ICIP, STSIVA, arXiv) — Luis Toscano-Palomino",
+      "description": "Articles scientifiques IEEE et prépublications arXiv de Luis Toscano-Palomino sur le Time-Reversed Imaging, les traces thermiques avec VLMs et l'imagerie modulo."
+    },
+    "skills": {
+      "title": "Compétences Techniques (PyTorch, React, TypeScript, Django, Docker) — Luis Toscano-Palomino",
+      "description": "Expertise technique en Deep Learning & Vision (PyTorch, TensorFlow, OpenCV, MATLAB) et développement Full Stack (React, TypeScript, Django, Node.js, Docker)."
+    },
+    "projects": {
+      "title": "Projets Logiciels & IA — Luis Toscano-Palomino",
+      "description": "Projets sélectionnés en PyTorch (modèles de diffusion DDPM, détection par images modulo), microservices RabbitMQ, automatisation avec Gemini API et Django."
+    },
+    "contact": {
+      "title": "Contact Académique & Professionnel — Luis Toscano-Palomino",
+      "description": "Emails personnel et institutionnel (UIS), Google Scholar, GitHub et LinkedIn de Luis Mario Toscano Palomino."
+    },
+    "notFound": {
+      "title": "404 Chemin introuvable — Luis Toscano-Palomino",
+      "description": "Le chemin demandé n'existe pas sur le portfolio de Luis Toscano-Palomino."
+    }
   }
 }

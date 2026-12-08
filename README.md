@@ -1,51 +1,61 @@
-# Terminal Portfolio Interface
+# Luis Toscano-Palomino — Terminal Portfolio Interface
 
-## Abstract
-A web-based portfolio featuring a unified terminal-emulator interface. The system replaces traditional web navigation and scroll-based layouts with a command-line interface paradigm. Users interact with the environment via pseudo-commands to fetch sections (e.g., Hero, About, Projects, Contact), rendering content dynamically within a persistent shell view.
+**Live Deployment:** [https://justbeingluis.github.io/portfolio/](https://justbeingluis.github.io/portfolio/)
 
-## Architecture
-The application is structured as a single-page application (SPA) using React. The core layout relies on a centralized `TerminalShell` component that manages state and layout constraints. Content injection is handled via modular components representing discrete terminal outputs.
+## Overview
+Interactive developer and researcher portfolio built around a unified terminal-emulator interface. Instead of vertical scrolling, visitors navigate across six structured views (`Home`, `About`, `Publications`, `Skills`, `Projects`, and `Contact`) via tabs, terminal CTA actions, or a global Command Palette (`Ctrl+K` / `⌘K`).
 
-Key design decisions:
-- **Unified Shell Layout:** Eliminates vertical scrolling in favor of a fixed-viewport terminal interface.
-- **Dynamic Content Rendering:** Sections are swapped seamlessly without page reloads, mimicking the execution of sequential terminal commands.
-- **Command Palette Integration:** A global keyboard shortcut (`Ctrl+K`) triggers a command palette for rapid navigation, maintaining the CLI-centric workflow.
-- **Internationalization:** Multi-language support (English/Spanish) is integrated via `react-i18next`.
+## Key Features
+- **Unified Terminal Shell:** Fixed-viewport interactive window (`TerminalShell`) with animated command prompts and ambient gradient/grid backgrounds.
+- **Academic Publications Showcase:** Dedicated view featuring peer-reviewed IEEE conference papers (ICIP 2026, XXV STSIVA 2025) and arXiv preprints with direct DOI, arXiv, and repository links.
+- **Curated Multi-Language Projects:** Combines automated GitHub REST API metadata (`gitFetch.py` + `data/repos.json`) with curated descriptions in English, Spanish, and French, plus links to source code, backend APIs, live demos, and published papers.
+- **Command Palette (`Ctrl+K` / `⌘K`):** Rapid keyboard-driven navigation, theme switching, language switching, and language-aware PDF CV download (`ES` downloads Spanish CV; `EN`/`FR` downloads English CV).
+- **Full Internationalization (`i18n`):** Complete support for English (`en`), Spanish (`es`), and French (`fr`) with automatic `<html lang>` synchronization.
 
-## Technical Specifications
-- **Core Framework:** React 18
-- **Build Tool:** Vite
-- **Styling:** Tailwind CSS (with custom CSS variables for theme generation)
-- **Animation:** Framer Motion
-- **Typography & Icons:** Google Fonts (Inter, JetBrains Mono), Lucide React, React Icons
-- **Internationalization:** i18next
+## Tech Stack
+- **Core Framework:** React 19
+- **Build Tool:** Vite 7
+- **Styling:** Tailwind CSS v4 (CSS custom properties for light/dark themes)
+- **Animations:** Motion (`motion/react` v12)
+- **Routing:** React Router DOM v7 (`basename` configured for GitHub Pages `/portfolio/`)
+- **Internationalization:** `i18next` & `react-i18next`
+- **Icons:** Lucide React & React Icons
+- **CI/CD:** GitHub Actions (`deploy.yml` for GitHub Pages, `repos.yml` for monthly/manual GitHub API sync)
 
-## Installation and Execution
+## Local Setup
 
 ### Prerequisites
-- Node.js (>= 18.0.0 recommended)
-- npm (Node Package Manager)
+- Node.js (`>= 20.0.0` recommended)
+- `npm`
 
-### Setup
-1. Clone the repository and navigate into the project directory.
-2. Install dependencies:
+### Commands
+1. Move into the web application directory:
+   ```bash
+   cd portfolio
+   ```
+2. Install project dependencies from `package-lock.json`:
    ```bash
    npm install
    ```
-3. Start the development server:
+3. Start the local Vite development server:
    ```bash
    npm run dev
    ```
-4. Build for production:
+4. Run ESLint static analysis:
+   ```bash
+   npm run lint
+   ```
+5. Generate an optimized production bundle in `dist/`:
    ```bash
    npm run build
    ```
 
-## Directory Structure
-- `src/components`: Reusable UI modules (`TerminalShell`, `FastFetch`, `BootSequence`, etc.).
-- `src/pages`: Top-level routing views (`Home`, `NotFound`).
-- `src/locales`: JSON dictionaries handling string translations.
-- `src/config`: Static configuration files (e.g., ASCII art payloads).
-- `src/hooks`: Custom React hooks for cross-component logic.
-
-
+## Repository Structure
+- `gitFetch.py`: Python script that fetches curated repository metadata and language breakdowns from the GitHub REST API into `portfolio/data/repos.json`.
+- `.github/workflows/`: Automated GitHub Pages deployment (`deploy.yml`) and repository sync (`repos.yml`).
+- `portfolio/public/`: Static assets including localized PDF resumes (`CV_Luis_Toscano_ES.pdf`, `CV_Luis_Toscano_EN.pdf`) and site logo.
+- `portfolio/data/repos.json`: Synced GitHub repository metadata.
+- `portfolio/src/config/`: Centralized profile, publication, and project metadata (`profileData.js`) plus ASCII art (`asciiArt.js`).
+- `portfolio/src/locales/`: Synchronized translation dictionaries (`en.json`, `es.json`, `fr.json`).
+- `portfolio/src/components/`: UI views and shell modules (`TerminalShell`, `HeroSection`, `AboutMe`, `Publications`, `Skills`, `Projects`, `Contact`, `Terminal`, `Navbar`, `StatusBar`, `BootSequence`).
+- `portfolio/src/pages/`: Route views (`Home`, `NotFound`).

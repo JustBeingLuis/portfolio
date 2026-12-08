@@ -1,17 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
-
-/**
- * BootSequence — Terminal-style boot animation shown on first visit.
- *
- * Simulates a Linux boot log with lines appearing sequentially.
- * Only shows once per browser session (uses sessionStorage).
- * Auto-dismisses after all lines finish, or user can click/press any key to skip.
- *
- * Props:
- * @param {function} onComplete — Callback fired when boot finishes or is skipped
- */
+import { PROFILE_INFO } from "@/config/profileData";
 
 const BOOT_LINES = [
   { text: "[    0.000] kernel: initializing system...", delay: 0 },
@@ -21,7 +11,11 @@ const BOOT_LINES = [
   { text: "[    0.538] ui: rendering components... ✓", delay: 800 },
   { text: "[    0.691] theme: dark mode activated", delay: 1000 },
   { text: "", delay: 1200 },
-  { text: '> portfolio --user="Luis Toscano-Palomino" --mode=interactive', delay: 1300, highlight: true },
+  {
+    text: `> portfolio --user="${PROFILE_INFO.fullName}" --mode=interactive`,
+    delay: 1300,
+    highlight: true,
+  },
   { text: "", delay: 1600 },
   { text: "Welcome. System ready.", delay: 1700, highlight: true },
 ];
@@ -30,8 +24,18 @@ export const BootSequence = ({ onComplete }) => {
   const { t } = useTranslation();
   const [visibleLines, setVisibleLines] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
+  const hasDismissedRef = useRef(false);
 
-  // Check if already shown this session
+  const handleDismiss = useCallback(() => {
+    if (hasDismissedRef.current) return;
+    hasDismissedRef.current = true;
+    setIsExiting(true);
+    sessionStorage.setItem("portfolio-booted", "true");
+    setTimeout(() => {
+      onComplete();
+    }, 500);
+  }, [onComplete]);
+
   useEffect(() => {
     const alreadyBooted = sessionStorage.getItem("portfolio-booted");
     if (alreadyBooted) {
@@ -39,14 +43,12 @@ export const BootSequence = ({ onComplete }) => {
       return;
     }
 
-    // Schedule each line appearance
     const timers = BOOT_LINES.map((line, index) =>
       setTimeout(() => {
         setVisibleLines(index + 1);
       }, line.delay)
     );
 
-    // Auto-dismiss after last line + a pause
     const dismissTimer = setTimeout(() => {
       handleDismiss();
     }, BOOT_LINES[BOOT_LINES.length - 1].delay + 800);
@@ -55,27 +57,16 @@ export const BootSequence = ({ onComplete }) => {
       timers.forEach(clearTimeout);
       clearTimeout(dismissTimer);
     };
-  }, []);
+  }, [handleDismiss, onComplete]);
 
-  const handleDismiss = () => {
-    if (isExiting) return;
-    setIsExiting(true);
-    sessionStorage.setItem("portfolio-booted", "true");
-    setTimeout(() => {
-      onComplete();
-    }, 500);
-  };
-
-  // Skip on any click or keypress
   useEffect(() => {
-    const skip = () => handleDismiss();
-    window.addEventListener("click", skip);
-    window.addEventListener("keydown", skip);
+    window.addEventListener("click", handleDismiss);
+    window.addEventListener("keydown", handleDismiss);
     return () => {
-      window.removeEventListener("click", skip);
-      window.removeEventListener("keydown", skip);
+      window.removeEventListener("click", handleDismiss);
+      window.removeEventListener("keydown", handleDismiss);
     };
-  }, [isExiting]);
+  }, [handleDismiss]);
 
   return (
     <AnimatePresence>
@@ -105,15 +96,17 @@ export const BootSequence = ({ onComplete }) => {
               </motion.div>
             ))}
 
-            {/* Blinking cursor at the bottom */}
             <motion.span
               animate={{ opacity: [1, 0] }}
-              transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
+              transition={{
+                duration: 0.8,
+                repeat: Infinity,
+                repeatType: "reverse",
+              }}
               className="inline-block w-2.5 h-4 bg-amber-400 mt-2"
             />
           </div>
 
-          {/* Skip hint */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.4 }}
@@ -127,3 +120,5 @@ export const BootSequence = ({ onComplete }) => {
     </AnimatePresence>
   );
 };
+
+export default BootSequence;

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -15,75 +16,37 @@
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
 
-  --animate-fade-in: fade-in 0.6s ease-out forwards;
-  --animate-fade-in-delay-1: fade-in 0.6s ease-out 0.15s forwards;
-  --animate-fade-in-delay-2: fade-in 0.6s ease-out 0.3s forwards;
-  --animate-fade-in-delay-3: fade-in 0.6s ease-out 0.45s forwards;
-  --animate-fade-in-delay-4: fade-in 0.6s ease-out 0.6s forwards;
-  --animate-slide-up: slide-up 0.6s ease-out forwards;
   --animate-blink: blink 1s step-end infinite;
 
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(32px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   @keyframes blink {
-    from, to { opacity: 1; }
-    50% { opacity: 0; }
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-6px); }
-  }
-
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(1.5); }
+    from,
+    to {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
   }
 
   @keyframes gradient-shift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  @keyframes glow-pulse {
-    0%, 100% { box-shadow: 0 0 8px 0 hsl(var(--primary) / 0.15); }
-    50% { box-shadow: 0 0 20px 4px hsl(var(--primary) / 0.25); }
-  }
-
-  @keyframes scanline {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(100vh); }
-  }
-
-  @keyframes typing-cursor {
-    0%, 100% { border-color: hsl(var(--primary)); }
-    50% { border-color: transparent; }
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
   }
 
   @keyframes grid-fade {
-    0% { opacity: 0; }
-    100% { opacity: 0.03; }
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0.03;
+    }
   }
 }
 
@@ -102,12 +65,8 @@
 
     --border: 240 6% 90%;
 
-    --tile-bg: 0 0% 100% / 0.8;
-    --tile-border: 240 6% 90%;
-    --tile-glow: 43 72% 38% / 0.15;
-
-    --terminal-bg: 0 0% 96%;
-    --terminal-text: 240 6% 10%;
+    --tile-bg: 0 0% 100% / 0.82;
+    --tile-border: 240 6% 88%;
   }
 
   .dark {
@@ -124,12 +83,8 @@
 
     --border: 237 16% 20%;
 
-    --tile-bg: 240 21% 15% / 0.6;
+    --tile-bg: 240 21% 15% / 0.65;
     --tile-border: 237 16% 23%;
-    --tile-glow: 41 86% 56% / 0.08;
-
-    --terminal-bg: 240 21% 10%;
-    --terminal-text: 226 64% 88%;
   }
 
   * {
@@ -149,9 +104,9 @@
     color: hsl(var(--primary-foreground));
   }
 
-  /* Scrollbar - terminal style */
   ::-webkit-scrollbar {
     width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
     background: hsl(var(--background));
@@ -165,39 +120,11 @@
   }
 }
 
-@utility container {
-  margin-inline: auto;
-  padding-inline: 1.5rem;
-
-  @media (width >= 640px) {
-    max-width: 640px;
-  }
-  @media (width >= 768px) {
-    max-width: 768px;
-  }
-  @media (width >= 1024px) {
-    max-width: 1024px;
-  }
-  @media (width >= 1280px) {
-    max-width: 1200px;
-  }
-}
-
 @utility accent-button {
   @apply px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold
-         transition-all duration-300 hover:brightness-110
-         active:scale-95;
+         transition-all duration-300 hover:brightness-110 active:scale-95;
 }
 
-@utility card-surface {
-  @apply bg-card border border-border rounded-xl transition-all duration-300;
-}
-
-@utility section-heading {
-  @apply text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight;
-}
-
-/* Window tile styling */
 @utility window-tile {
   background: hsl(var(--tile-bg));
   border: 1px solid hsl(var(--tile-border));
@@ -207,20 +134,15 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Terminal text styling */
-@utility terminal-text {
-  @apply font-mono text-sm;
-  color: hsl(var(--primary));
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-/* Glow border effect */
-@utility glow-border {
-  box-shadow: 0 0 0 1px hsl(var(--tile-border)),
-              0 0 15px -3px hsl(var(--tile-glow)),
-              0 0 30px -6px hsl(var(--tile-glow));
-}
-
-/* Grid overlay background */
+/* Fondo de cuadrícula sutil */
 .grid-overlay {
   position: fixed;
   inset: 0;
@@ -233,15 +155,15 @@
   animation: grid-fade 1s ease-out forwards;
 }
 
-/* Gradient mesh background */
+/* Fondo ambiental con malla de gradientes */
 .gradient-mesh {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.5;
+  opacity: 0.45;
   background:
-    radial-gradient(ellipse 80% 50% at 20% 40%, hsl(var(--primary) / 0.20), transparent),
+    radial-gradient(ellipse 80% 50% at 20% 40%, hsl(var(--primary) / 0.18), transparent),
     radial-gradient(ellipse 60% 80% at 80% 20%, hsl(24 90% 55% / 0.08), transparent),
     radial-gradient(ellipse 50% 60% at 60% 80%, hsl(45 95% 65% / 0.10), transparent);
   animation: gradient-shift 15s ease infinite;
@@ -249,28 +171,20 @@
 }
 
 .dark .gradient-mesh {
-  opacity: 0.3;
+  opacity: 0.28;
 }
 
-/* Boot sequence screen */
+/* Pantalla de secuencia de arranque */
 .boot-screen {
   background: hsl(240 21% 8%);
   color: hsl(var(--primary));
 }
 
-/* Terminal modal backdrop */
+/* Fondo difuminado del modal de Paleta de Comandos */
 .terminal-backdrop {
   background: hsl(var(--background) / 0.6);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-}
-
-/* Tile hover glow effect */
-.tile-hover-glow:hover {
-  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3),
-              0 4px 20px -4px hsl(var(--primary) / 0.15),
-              0 8px 40px -8px hsl(var(--primary) / 0.1);
-  border-color: hsl(var(--primary) / 0.3);
 }
 
 #root {
@@ -279,7 +193,7 @@
   padding: 0;
 }
 
-/* Unified Terminal Shell styling */
+/* Contenedor principal de la ventana de terminal */
 .terminal-shell {
   width: 100%;
   height: 100%;
@@ -320,7 +234,7 @@
 
 @media (min-width: 768px) {
   .terminal-body {
-    padding: 2.5rem;
+    padding: 2.25rem;
   }
 }
 

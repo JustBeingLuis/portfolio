@@ -1,37 +1,49 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
 
-import enTranslations from '../locales/en.json';
-import esTranslations from '../locales/es.json';
-import frTranslations from '../locales/fr.json';
+import enTranslations from "../locales/en.json";
+import esTranslations from "../locales/es.json";
+import frTranslations from "../locales/fr.json";
+
+const SUPPORTED_LANGUAGES = ["en", "es", "fr"];
+
+const syncDocumentLang = (lng) => {
+  if (typeof document === "undefined") return;
+  const normalizedLang = (lng || "en").substring(0, 2).toLowerCase();
+  document.documentElement.lang = SUPPORTED_LANGUAGES.includes(normalizedLang)
+    ? normalizedLang
+    : "en";
+};
 
 i18n
-  // detect user language
-  // learn more: https://github.com/i18next/i18next-browser-languageDetector
   .use(LanguageDetector)
-  // pass the i18n instance to react-i18next.
   .use(initReactI18next)
-  // init i18next
-  // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
     resources: {
       en: {
-        translation: enTranslations
+        translation: enTranslations,
       },
       es: {
-        translation: esTranslations
+        translation: esTranslations,
       },
       fr: {
-        translation: frTranslations
-      }
+        translation: frTranslations,
+      },
     },
-    fallbackLng: 'en',
+    supportedLngs: SUPPORTED_LANGUAGES,
+    fallbackLng: "en",
     debug: false,
-
     interpolation: {
-      escapeValue: false, // not needed for react as it escapes by default
-    }
+      escapeValue: false,
+    },
+  })
+  .then(() => {
+    syncDocumentLang(i18n.resolvedLanguage || i18n.language);
   });
+
+i18n.on("languageChanged", (lng) => {
+  syncDocumentLang(lng);
+});
 
 export default i18n;

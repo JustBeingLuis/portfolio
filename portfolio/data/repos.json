@@ -2,6 +2,7 @@
   {
     "name": "DifussionModelPokemon",
     "html_url": "https://github.com/JustBeingLuis/DifussionModelPokemon",
+    "homepage": "",
     "languages": [
       "Python"
     ],
@@ -9,22 +10,87 @@
     "image_url": "https://raw.githubusercontent.com/JustBeingLuis/DifussionModelPokemon/main/banner.png"
   },
   {
+    "name": "Robust-Illuminance-Drone-Detection-Using-Modulo-Images",
+    "html_url": "https://github.com/JustBeingLuis/Robust-Illuminance-Drone-Detection-Using-Modulo-Images",
+    "homepage": "",
+    "languages": [
+      "Jupyter Notebook"
+    ],
+    "description": "This repository contains the code and resources for the research work \"Deep Robust Object Detection Under High Illumination Conditions Using Modulo Images\", presented at the XXV Symposium of Image, Signal Processing, and Artificial Vision (STSIVA 2025).",
+    "image_url": "https://raw.githubusercontent.com/JustBeingLuis/Robust-Illuminance-Drone-Detection-Using-Modulo-Images/main/banner.png"
+  },
+  {
+    "name": "TaskFlow",
+    "html_url": "https://github.com/JustBeingLuis/TaskFlow",
+    "homepage": "",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "Dockerfile",
+      "HTML"
+    ],
+    "description": "Full Stack smart task management platform integrating Google Gemini API, Supabase, and Docker.",
+    "image_url": "https://raw.githubusercontent.com/JustBeingLuis/TaskFlow/main/banner.png"
+  },
+  {
+    "name": "CoworkingHub",
+    "html_url": "https://github.com/JustBeingLuis/CoworkingHub",
+    "homepage": "",
+    "languages": [
+      "JavaScript",
+      "Java",
+      "HTML",
+      "CSS",
+      "Dockerfile"
+    ],
+    "description": "Sistema de Gestión de Reservas para Coworking",
+    "image_url": "https://raw.githubusercontent.com/JustBeingLuis/CoworkingHub/main/banner.png"
+  },
+  {
+    "name": "RabbitMQ-Service",
+    "html_url": "https://github.com/JustBeingLuis/RabbitMQ-Service",
+    "homepage": "",
+    "languages": [
+      "Java",
+      "JavaScript",
+      "Python",
+      "Dockerfile"
+    ],
+    "description": "Event-driven distributed system with RabbitMQ orchestrating polyglot microservices across Python, Java, and Node.js with Docker Compose.",
+    "image_url": "https://raw.githubusercontent.com/JustBeingLuis/RabbitMQ-Service/main/banner.png"
+  },
+  {
+    "name": "BiblioMatch",
+    "html_url": "https://github.com/JustBeingLuis/BiblioMatch",
+    "homepage": "",
+    "languages": [
+      "CSS",
+      "Python",
+      "HTML",
+      "JavaScript"
+    ],
+    "description": "BiblioMatch UIS is a web platform developed with Django that allows students and users to manage, search for, and review books in an academic digital library.",
+    "image_url": "https://raw.githubusercontent.com/JustBeingLuis/BiblioMatch/main/banner.png"
+  },
+  {
+    "name": "DeepWine",
+    "html_url": "https://github.com/JustBeingLuis/DeepWine",
+    "homepage": "",
+    "languages": [
+      "Jupyter Notebook"
+    ],
+    "description": "DeepWine is a machine learning project that classifies red wine quality based on physicochemical attributes. It implements both supervised (Random Forest, DNN, Decision Tree) and unsupervised (K-Means, DBSCAN) models using a real-world dataset.",
+    "image_url": "https://raw.githubusercontent.com/JustBeingLuis/DeepWine/main/banner.png"
+  },
+  {
     "name": "EscapeFromHADES-Wiki-Web",
     "html_url": "https://github.com/JustBeingLuis/EscapeFromHADES-Wiki-Web",
+    "homepage": "https://justbeingluis.github.io/EscapeFromHADES-Wiki-Web/",
     "languages": [
       "CSS",
       "HTML"
     ],
     "description": "This project is a wiki-style website inspired by the video game HADES, developed as the final project for the Web Programming course at the Industrial University of Santander (UIS), academic term 2024-2.",
     "image_url": "https://raw.githubusercontent.com/JustBeingLuis/EscapeFromHADES-Wiki-Web/main/banner.png"
-  },
-  {
-    "name": "Robust-Illuminance-Drone-Detection-Using-Modulo-Images",
-    "html_url": "https://github.com/JustBeingLuis/Robust-Illuminance-Drone-Detection-Using-Modulo-Images",
-    "languages": [
-      "Jupyter Notebook"
-    ],
-    "description": "This repository contains the code and resources for the research work \"Robust Illuminance Drone Detection Using Modulo Images\", presented at the XXII Colombian Conference on Information and Communication Technologies - STSIVA 2025",
-    "image_url": "https://raw.githubusercontent.com/JustBeingLuis/Robust-Illuminance-Drone-Detection-Using-Modulo-Images/main/banner.png"
   }
 ]

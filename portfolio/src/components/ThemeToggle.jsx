@@ -1,38 +1,18 @@
-import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 import { cn } from "../lib/utils";
 
-export const ThemeToggle = ({ className, showLabel = false }) => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") {
-      document.documentElement.classList.add("dark");
-      setIsDarkMode(true);
-    } else {
-      localStorage.setItem("theme", "light");
-      setIsDarkMode(false);
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    if (isDarkMode) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDarkMode(false);
-    } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setIsDarkMode(true);
-    }
-  };
-
+export const ThemeToggle = ({
+  isDarkMode = true,
+  onToggleTheme,
+  className,
+  showLabel = false,
+}) => {
   return (
     <button
-      onClick={toggleTheme}
+      type="button"
+      onClick={onToggleTheme}
       className={cn(
-        "relative rounded-full transition-all duration-500 p-2",
+        "relative rounded-full transition-all duration-300 p-2 cursor-pointer",
         "focus:outline-none hover:bg-primary/10",
         showLabel && "flex items-center gap-2",
         className
@@ -42,7 +22,7 @@ export const ThemeToggle = ({ className, showLabel = false }) => {
       <div className="relative w-5 h-5 overflow-hidden">
         <Sun
           className={cn(
-            "absolute inset-0 size-5 text-primary transition-all duration-500",
+            "absolute inset-0 size-5 text-primary transition-all duration-300",
             isDarkMode
               ? "rotate-0 scale-100 opacity-100"
               : "rotate-90 scale-0 opacity-0"
@@ -50,7 +30,7 @@ export const ThemeToggle = ({ className, showLabel = false }) => {
         />
         <Moon
           className={cn(
-            "absolute inset-0 size-5 text-foreground transition-all duration-500",
+            "absolute inset-0 size-5 text-foreground transition-all duration-300",
             isDarkMode
               ? "-rotate-90 scale-0 opacity-0"
               : "rotate-0 scale-100 opacity-100"
@@ -65,3 +45,5 @@ export const ThemeToggle = ({ className, showLabel = false }) => {
     </button>
   );
 };
+
+export default ThemeToggle;

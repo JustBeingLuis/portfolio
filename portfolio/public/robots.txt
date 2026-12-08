@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://justbeingluis.github.io/portfolio/sitemap.xml

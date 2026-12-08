@@ -2,168 +2,177 @@
   "navbar": {
     "home": "Inicio",
     "about": "Sobre mí",
+    "publications": "Publicaciones",
     "skills": "Habilidades",
     "projects": "Proyectos",
     "contact": "Contacto"
   },
   "hero": {
-    "status": "Disponible para trabajar",
     "roles": {
       "dev": "Desarrollador Full Stack",
-      "research": "Investigador Aplicado",
-      "ai": "Entusiasta de IA"
+      "research": "Investigador en Imagen Computacional",
+      "ai": "Investigador en IA y Visión por Computador"
     },
-    "viewWork": "Ver mi trabajo",
-    "scroll": "Deslizar",
     "getInTouch": "CONTACTAR",
-    "queryProjects": "VER_PROYECTOS"
+    "queryProjects": "VER_PROYECTOS",
+    "viewPublications": "VER_PUBLICACIONES"
   },
   "about": {
-    "title1": "Sobre",
-    "title2": "Mí",
-    "subtitle": "Descubre mi trayectoria, pasión y experiencia en tecnología",
-    "professionTitle": "Profesional en Ciencias de la Computación",
+    "professionTitle": "Ingeniero de Sistemas",
+    "systemEngineer": "Investigador Aplicado & Desarrollador Full Stack",
     "university": "Universidad Industrial de Santander",
-    "description": "Profesional en Ciencias de la Computación con un fuerte enfoque en desarrollo web e investigación aplicada. Actualmente candidato a Magíster en Ciencias de la Computación. Creo interfaces de usuario modernas usando React, Tailwind CSS, SQL, y aplico Python, TensorFlow, PyTorch y MATLAB en proyectos de investigación de IA basados en datos.",
+    "description": "Ingeniero de Sistemas y actual estudiante de Maestría en Ingeniería de Sistemas e Información en la UIS, investigador en el Grupo de Investigación en Problemas Inversos (PIGROUP) desde 2024. Combino investigación aplicada en Imagen Computacional, Visión por Computador, Time-Reversed Imaging, Modelos de Difusión y Modelos de Lenguaje Visual (VLMs) —con Python, PyTorch, TensorFlow y MATLAB— con desarrollo de software Full Stack escalable mediante React, TypeScript, Django, Node.js, Docker y bases de datos SQL/NoSQL.",
     "location": "Bucaramanga, Colombia",
-    "available": "Disponible para trabajar",
-    "contactBtn": "Contáctame",
-    "downloadBtn": "Descargar CV",
-    "msc": "Candidato a Magíster en Ciencias de la Computación",
-    "present": "Actualidad",
-    "bsc": "Ingeniero de Sistemas",
-    "systemEngineer": "Ingeniero de Sistemas",
-    "bilingual": "Bilingüe (ES/EN)",
-    "quote": "\"Construyendo sistemas escalables e interfaces modernas con un toque de magia.\"",
+    "downloadBtn": "Descargar CV (ES)",
+    "msc": "Estudiante de Maestría en Ingeniería de Sistemas e Información",
+    "mscPeriod": "Ago 2026 - Actualidad",
+    "present": "Ago 2026 - Actualidad",
+    "bsc": "Ingeniero de Sistemas (Promedio: 4.50 / 5.00)",
+    "bscPeriod": "Ago 2022 - Jul 2026",
+    "bilingual": "ES (Nativo) • EN (Fluido) • FR (Básico A1)",
+    "languages": "ES (Nativo) • EN (Fluido) • FR (Básico A1)",
+    "quote": "\"Conectando la investigación en visión e inteligencia artificial con software moderno y escalable.\"",
     "professionalProfile": "Perfil Profesional",
+    "experienceTitle": "Experiencia en Investigación",
+    "expRole": "Investigador en Inteligencia Artificial y Visión por Computador",
+    "expGroup": "Grupo de Investigación en Problemas Inversos (PIGROUP) — UIS",
+    "expPeriod": "Oct 2024 - Actualidad",
+    "expSummary": "Diseño y ajuste fino de modelos profundos para imágenes módulo (F1 > 96% sin reconstrucción HDR) y pipelines de difusión guiados por VLMs a partir de trazas térmicas (PSNR 18.57 dB, SSIM 0.79).",
     "educationTitle": "Educación",
     "methodologyTitle": "Metodología",
-    "coreCompetencies": "Competencias Clave",
-    "focusAreas": "Áreas de Enfoque y Roles",
-    "researchSub": "IA & ML • Optimización",
-    "devSub": "React • Python • Tailwind",
-    "competencies": {
-      "problemSolving": "Resolución de Problemas",
-      "research": "Investigación",
-      "leadership": "Liderazgo",
-      "teamCollab": "Colaboración en Equipo",
-      "criticalThinking": "Pensamiento Crítico",
-      "innovation": "Innovación"
-    },
     "methodology": {
-      "1": "Investigación Aplicada Rigurosa (IA & ML)",
-      "2": "Resolución de Problemas Basada en Datos",
-      "3": "Desarrollo Web Moderno e Interactivo (React, Tailwind)",
-      "4": "Arquitecturas Optimizadas y Escalables"
+      "1": "Investigación Aplicada en Imagen Computacional, VLMs y Deep Learning",
+      "2": "Modelado Matemático y Experimentación Reproducible Basada en Datos",
+      "3": "Desarrollo Full Stack Moderno (React, TypeScript, Django, Node.js)",
+      "4": "Arquitecturas Limpias, Escalables y Orientadas al Usuario"
+    }
+  },
+  "publications": {
+    "subtitle": "Artículos científicos en conferencias internacionales arbitradas y preprints en Imagen Computacional, Visión por Computador y Aprendizaje Profundo.",
+    "totalCount": "publicaciones indexadas",
+    "types": {
+      "conference": "Conferencia Arbitrada",
+      "preprint": "Preprint"
+    },
+    "actions": {
+      "viewDoi": "DOI / IEEE",
+      "viewArxiv": "ARXIV",
+      "viewCode": "CÓDIGO",
+      "scholarProfile": "Ver perfil en Google Scholar"
+    },
+    "items": {
+      "icip-2026-thermal-traces": {
+        "summary": "Reconstrucción de escenas e interacciones pasadas a partir de trazas térmicas residuales empleando Modelos de Lenguaje Visual (VLMs) bajo el paradigma de Time-Reversed Imaging."
+      },
+      "arxiv-2026-myopic-vision": {
+        "summary": "Método de aprendizaje profundo con regularización de gradiente sobre arquitectura U-Net para compensar aberraciones de desenfoque esférico y restaurar imágenes para visión miope."
+      },
+      "arxiv-2026-time-reversed-hei": {
+        "summary": "Marco multimodal y benchmark (TRACE-HEI) con datos térmicos, UV y RGB para reconstruir interacciones pasadas humano-entorno mediante modelos de difusión guiados por visión y lenguaje."
+      },
+      "stsiva-2025-modulo-drones": {
+        "summary": "Detección robusta de objetos y drones bajo condiciones extremas de alta iluminación ajustando detectores profundos directamente sobre imágenes módulo sin saturación de sensor."
+      }
     }
   },
   "skills": {
-    "title1": "Mis",
-    "title2": "Habilidades",
-    "subtitle": "Tecnologías y herramientas que uso para crear soluciones completas",
-    "filters": {
-      "all": "Todas",
-      "frontend": "Frontend",
-      "backend": "Backend",
-      "research": "Investigación",
-      "tools": "Herramientas"
-    },
-    "categories": {
-      "frontend": {
-        "title": "Desarrollo Frontend",
-        "description": "Creación de interfaces modernas y responsivas"
-      },
-      "backend": {
-        "title": "Backend y Bases de Datos",
-        "description": "Desarrollo del lado del servidor y gestión de datos"
-      },
-      "research": {
-        "title": "Ciencia de Datos e Investigación",
-        "description": "Análisis de datos y computación científica"
-      },
-      "tools": {
-        "title": "Herramientas y Flujo",
-        "description": "Herramientas de desarrollo y diseño"
-      }
-    },
-    "levels": {
-      "Advanced": "Avanzado",
-      "Intermediate": "Intermedio"
-    },
-    "status": "sys-status --modulos",
-    "systemArch": "Arquitectura del Sistema",
     "modules": {
       "frontend": {
         "title": "Interfaces Frontend",
         "status": "EN LÍNEA",
-        "desc": "Construcción de aplicaciones web responsivas y de alto rendimiento."
+        "desc": "Construcción de aplicaciones web interactivas, tipadas y responsivas."
       },
       "research": {
-        "title": "Datos e Investigación",
-        "desc": "Computación y análisis científico",
-        "cpu": "Carga de CPU",
-        "python": "Pipelines de datos de IA y ML",
-        "matlab": "Simulación científica",
+        "title": "Datos, IA e Investigación",
+        "desc": "Imagen computacional, visión artificial y aprendizaje profundo",
+        "cpu": "Carga de Cómputo",
+        "python": "Ecosistema científico e IA",
+        "pytorch": "Modelos profundos, difusión y VLMs",
+        "tensorflow": "Redes neuronales y entrenamiento",
+        "opencv": "Visión por computador y procesamiento",
+        "matlab": "Simulación numérica y óptica",
         "r": "Análisis estadístico"
       },
       "backend": {
-        "title": "Backend y BD",
-        "desc": "Persistencia de datos y APIs",
-        "status": "CONECTADO"
+        "title": "Backend y Bases de Datos",
+        "desc": "APIs REST, lógica de negocio y persistencia de datos",
+        "status": "ACTIVO"
       },
       "env": {
-        "title": "Entorno",
-        "desc": "Herramientas DevOps y de Flujo de trabajo"
+        "title": "Entorno y DevOps",
+        "desc": "Contenedores, control de versiones, edición y diseño UI"
       }
     }
   },
   "projects": {
-    "title1": "Mis",
-    "title2": "Proyectos",
-    "subtitle": "Una colección de proyectos que muestran mis habilidades y pasión por el desarrollo",
     "featured": "Destacado",
     "noDescription": "Este proyecto no tiene una descripción disponible.",
-    "viewGithub": "Ver en GitHub",
-    "showMore": "Mostrar más",
-    "showLess": "Mostrar menos",
     "noTechStack": "No hay stack tecnológico listado",
-    "source": "CÓDIGO"
+    "source": "CÓDIGO",
+    "apiSource": "CÓDIGO API",
+    "liveDemo": "DEMO EN VIVO",
+    "readPaper": "PAPER (DOI)",
+    "items": {
+      "diffusionPokemon": {
+        "description": "Implementación en PyTorch de un Modelo Probabilístico de Difusión con Eliminación de Ruido (DDPM) capaz de generar sprites de Pokémon desde ruido puro mediante una arquitectura U-Net personalizada con bloques de Self-Attention."
+      },
+      "moduloDroneDetection": {
+        "description": "Código y experimentos del artículo publicado en IEEE XXV STSIVA 2025 para detección robusta de drones bajo iluminación extrema y alto rango dinámico empleando imágenes módulo."
+      },
+      "taskFlow": {
+        "description": "Plataforma Full Stack de gestión inteligente de tareas (React, TypeScript y API RESTful) que integra Google Gemini API para estructurar y crear tareas desde lenguaje natural, con autenticación JWT y seguridad RLS en Supabase y contenerización en Docker."
+      },
+      "coworkingHub": {
+        "description": "Aplicación web para la gestión integral de espacios de coworking, administración de disponibilidad y control de reservas de usuarios."
+      },
+      "rabbitMqService": {
+        "description": "Sistema distribuido orientado a eventos bajo el patrón Productor-Consumidor con RabbitMQ como broker central, orquestando microservicios políglotas (Python, Java y Node.js) desplegados con Docker Compose."
+      },
+      "biblioMatch": {
+        "description": "Plataforma web académica desarrollada con Django para la búsqueda, gestión, calificación y reseña de recursos bibliográficos en una biblioteca digital universitaria."
+      },
+      "deepWine": {
+        "description": "Proyecto de aprendizaje automático para clasificar la calidad del vino tinto a partir de atributos fisicoquímicos, comparando modelos supervisados (Random Forest, DNN, Árboles de Decisión) y no supervisados (K-Means, DBSCAN)."
+      },
+      "escapeFromHades": {
+        "description": "Sitio web interactivo estilo wiki inspirado en el videojuego HADES, desarrollado para el curso de Programación en la Web en la Universidad Industrial de Santander (UIS)."
+      }
+    }
   },
   "contact": {
-    "title1": "Ponte en",
-    "title2": "Contacto",
-    "subtitle": "¿Tienes alguna pregunta o quieres trabajar juntos? Me encantaría escucharte.",
-    "reachMe": "Contáctame en",
-    "sendEmail": "Enviar un Correo",
+    "subtitle": "¿Interesado en colaborar en investigación, desarrollo de software o nuevos proyectos? Escríbeme por cualquiera de estos canales.",
+    "reachMe": "Correos de contacto",
+    "personalEmailLabel": "Correo Personal / Profesional",
+    "academicEmailLabel": "Correo Institucional / Académico (UIS)",
+    "sendEmail": "Enviar",
     "copy": "Copiar",
     "copied": "Copiado",
     "basedIn": "Ubicado en",
     "locationValue": "Bucaramanga, Colombia",
-    "remote": "— Abierto a oportunidades remotas a nivel mundial",
-    "publications": "Publicaciones",
+    "remote": "— Abierto a colaboraciones y oportunidades remotas",
+    "publications": "Publicaciones Académicas",
     "phone": "Teléfono"
-  },
-  "footer": {
-    "rights": "Todos los derechos reservados.",
-    "builtWith": "Desarrollado con React, Tailwind CSS y Vite"
   },
   "terminal": {
     "title": "Paleta de Comandos",
-    "placeholder": "Buscar acciones...",
+    "placeholder": "Buscar sección o acción...",
     "noResults": "No se encontraron resultados",
     "navigate": "navegar",
-    "select": "seleccionar",
-    "openPalette": "Abrir paleta de comandos",
-    "homeDesc": "Ir al inicio de la página",
-    "aboutDesc": "Conocer mi trayectoria",
-    "skillsDesc": "Ver mis tecnologías",
-    "projectsDesc": "Explorar mis proyectos",
-    "contactDesc": "Ponerse en contacto conmigo",
+    "select": "ejecutar",
+    "homeDesc": "Ir a la pantalla principal de la terminal",
+    "aboutDesc": "Ver perfil profesional, educación e idiomas",
+    "publicationsDesc": "Explorar mis artículos científicos en IEEE y arXiv",
+    "skillsDesc": "Inspeccionar mi stack de IA, Frontend y Backend",
+    "projectsDesc": "Explorar mis repositorios y proyectos de software",
+    "contactDesc": "Ver correos, redes profesionales y teléfono",
     "toggleTheme": "Cambiar Tema",
-    "toggleThemeDesc": "Cambiar entre modo oscuro y claro",
-    "switchLang": "Cambiar idioma",
-    "openGithub": "Abrir mi perfil de GitHub",
-    "openLinkedin": "Abrir mi perfil de LinkedIn",
+    "toggleThemeDesc": "Alternar entre modo oscuro y modo claro",
+    "switchLang": "Cambiar idioma de la interfaz",
+    "openGithub": "Abrir mi perfil de GitHub (@JustBeingLuis)",
+    "openLinkedin": "Abrir mi perfil de LinkedIn (@luistoscanop)",
+    "openScholar": "Abrir mi perfil de Google Scholar",
+    "downloadCv": "Descargar CV",
+    "downloadCvDesc": "Abrir o descargar mi hoja de vida en PDF",
     "status": {
       "ready": "LISTO",
       "processing": "PROCESANDO"
@@ -171,5 +180,40 @@
   },
   "boot": {
     "skip": "haz clic o presiona cualquier tecla para omitir"
+  },
+  "notFound": {
+    "title": "Ruta no encontrada",
+    "description": "El directorio o página que buscas no existe o fue movido.",
+    "backHome": "Volver al Inicio"
+  },
+  "seo": {
+    "hero": {
+      "title": "Luis Toscano-Palomino — Investigador en Imagen Computacional & Desarrollador Full Stack",
+      "description": "Portafolio oficial de Luis Mario Toscano Palomino (UIS): investigación en Imagen Computacional, Time-Reversed Imaging, VLMs y desarrollo de software Full Stack."
+    },
+    "about": {
+      "title": "Sobre mí & Educación — Luis Toscano-Palomino | UIS & PIGROUP",
+      "description": "Ingeniero de Sistemas (Promedio 4.50/5.00), estudiante de Maestría en la UIS e investigador en Inteligencia Artificial y Visión por Computador en PIGROUP."
+    },
+    "publications": {
+      "title": "Publicaciones Científicas (IEEE ICIP, STSIVA, arXiv) — Luis Toscano-Palomino",
+      "description": "Artículos científicos arbitrados y preprints de Luis Toscano-Palomino en Time-Reversed Imaging, trazas térmicas con VLMs, imágenes módulo y visión miope."
+    },
+    "skills": {
+      "title": "Stack Técnico (PyTorch, React, TypeScript, Django, Docker) — Luis Toscano-Palomino",
+      "description": "Habilidades técnicas en aprendizaje profundo (PyTorch, TensorFlow, OpenCV, MATLAB) e ingeniería Full Stack (React, TypeScript, Django, Node.js, PostgreSQL, Docker)."
+    },
+    "projects": {
+      "title": "Proyectos de Software e IA — Luis Toscano-Palomino",
+      "description": "Proyectos destacados en PyTorch (modelos de difusión DDPM, detección con imágenes módulo), microservicios con RabbitMQ, aplicaciones con Gemini API y Django."
+    },
+    "contact": {
+      "title": "Contacto Académico y Profesional — Luis Toscano-Palomino",
+      "description": "Canales directos de contacto personal e institucional (UIS), Google Scholar, GitHub y LinkedIn de Luis Mario Toscano Palomino."
+    },
+    "notFound": {
+      "title": "404 Ruta no encontrada — Luis Toscano-Palomino",
+      "description": "La ruta solicitada no existe en el portafolio de Luis Toscano-Palomino."
+    }
   }
 }

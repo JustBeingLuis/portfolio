@@ -2,7 +2,8 @@ name: Update Repos JSON
 
 on:
   schedule:
-      - cron: '0 0 15 * *'
+    - cron: '0 0 15 * *'
+  workflow_dispatch:
 
 jobs:
   update-repos:
